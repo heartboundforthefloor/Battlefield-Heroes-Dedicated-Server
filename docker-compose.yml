@@ -1,0 +1,38 @@
+# docker compose up -d --build   (see docker/README.md)
+services:
+  bfh:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: bfh-dedi
+    container_name: bfh-dedi
+    restart: unless-stopped
+    environment:
+      BFH_PUBLIC_HOST: ${BFH_PUBLIC_HOST:-127.0.0.1}   # this host's LAN/public IP, for clients on other PCs
+      BFH_MAP: ${BFH_MAP:-village}
+      BFH_GAMEMODE: ${BFH_GAMEMODE:-gpm_tdm}
+      BFH_MAPLIST: ${BFH_MAPLIST:-}
+      BFH_SERVER_ACCOUNT: ${BFH_SERVER_ACCOUNT:-22}     # account the dedi's session id server1 is mapped to
+      BFH_UNKNOWN_SESSION: ${BFH_UNKNOWN_SESSION:-}     # "first" = any session id gets the first account (testing)
+      MAGMA_PORT: "8080"
+    volumes:
+      - ${BFH_GAME_DIR:-~/bfh}:/game                    # game install (folder with BFHeroes.exe)
+      - ${BFH_BACKEND_DIR:-../Battlefield-Heroes-Blaze-and-Magma-Server}:/backend   # Blaze/Magma repo (accounts live here)
+      - bfh-data:/home/bfh/bfh                          # Proton prefix, Windows Python, logs, downloads
+    extra_hosts:
+      - "gosredirector.ea.com:127.0.0.1"
+      - "demangler.ea.com:127.0.0.1"
+    ports:
+      - "42127:42127/tcp"   # Blaze redirector
+      - "10041:10041/tcp"   # Blaze
+      - "8080:8080/tcp"     # Magma
+      - "3658:3658/tcp"     # demangler
+      - "18568:18568/udp"   # game server
+    # umu/Proton's container runtime (pressure-vessel) needs user namespaces
+    security_opt:
+      - seccomp:unconfined
+      - apparmor:unconfined
+    shm_size: "1gb"
+
+volumes:
+  bfh-data:

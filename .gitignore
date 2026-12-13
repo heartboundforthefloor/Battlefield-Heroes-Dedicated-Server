@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.bak
+*.bak*
+*.tmp
+*.jsonl
+*.pcap
+*.pcapng
+# game server / client run output (player names, session data)
+bindhook/runs/
+bindhook/*_log.txt
+bindhook/*_packets.txt
+bindhook/py_out.txt
+bindhook/py_status.txt
+logs/
+magma_capture*/
+# never commit game files
+*.exe
+*.dll

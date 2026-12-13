@@ -1,0 +1,7 @@
+.git
+**/__pycache__
+**/*.pyc
+bindhook/runs
+bindhook/*_log.txt
+bindhook/*_packets.txt
+bindhook/py_out.txt
