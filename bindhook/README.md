@@ -14,7 +14,9 @@ Set `BFH_DEBUG=1` before starting to turn on the diagnostic hooks and log lines 
 (packet hex dumps, ghost lists, spawner/kit/round probes, client UI and model probes). They are off by default.
 
 `dedi_crash.py` has a small hero table (`HEROES`) keyed by hero id, with persona/hero ids and team/kit for each
-test persona. Edit it to match the personas in the Blaze/Magma repo's `blaze\bfh_accounts.json`.
+test persona. At start-up it is replaced by the heroes in the Blaze/Magma repo's `blaze\bfh_accounts.json`, found via
+`BFH_ACCOUNTS`, else `BFH_BACKEND\blaze`, else `..\blaze` or the Blaze/Magma repo checked out next to this repo; the
+built-in table is only the fallback when no accounts file is found.
 
 Status (2026-11-30): two players on one PC can join, see each other on foot and in vehicles, fight, respawn and
 leave. Vehicles respawn the way the map defines it (a team's base vehicle is created when a player of that team spawns

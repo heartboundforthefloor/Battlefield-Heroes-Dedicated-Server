@@ -134,7 +134,8 @@ The client install also lacks the game server's Team Deathmatch script. Without 
 | `BFH_CTF_STALEMATE_FIX` | on | A flag dropped while no stalemate is running no longer pauses the stalemate timer. The game paused it anyway and never cleared it, so the next time both flags were carried they went home at once. 0 = off. The dedi log shows `CTFSTALE:` lines (start, pause, resume, both flags sent home). |
 | `BFH_EOR_PATCH` | off | 1 = skip the end-of-round backend wait (fallback). |
 | `BFH_SERVER_SOLDIER` | `GameServer` | Persona the server logs in to Blaze as. Blaze reads the same variable: it accepts end-of-round reports only from this persona, so if you change it, set it for Blaze too (a comma list allows several game servers). |
-| `BFH_ACCOUNTS`, `BFH_STAT_GROUPS` | `blaze/` files | Where the dedi finds `bfh_accounts.json` / `bfh_stat_groups.json`. |
+| `BFH_ACCOUNTS`, `BFH_STAT_GROUPS` | `blaze/` files | Where the dedi finds `bfh_accounts.json` / `bfh_stat_groups.json`. Unset = `bfh_accounts.json` in `$BFH_BACKEND/blaze`, then `../blaze`, then the Blaze/Magma repo checked out next to this repo; `bfh_stat_groups.json` is read from the same folder. |
+| `BFH_BACKEND` | Blaze/Magma repo next to this repo | Blaze/Magma repo checkout. The dedi looks for its accounts file in `blaze/` there, and the Linux scripts start Blaze/Magma from it. |
 | `BFH_DEBUG` | off | 1 = verbose probe logging. |
 | `BFH_TDM_TICKETS` | map | Passed to our `gpm_tdm.py` (via `bfh_tdm_settings.txt`): each team starts a TDM round with N tickets (ranked too). Unset or 0 = the map's number. |
 | `BFH_RCON_PASSWORD` | off | Turns on our admin console (rcon, `install/admin/default.py`) with this password. Unset = off. Never logged. |

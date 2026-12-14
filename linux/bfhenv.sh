@@ -1,12 +1,12 @@
 # Sourced by the other scripts here (or by hand: . linux/bfhenv.sh). Works from wherever the repo is checked out.
 #   BFH_HOME     Proton prefix, logs, downloads (default ~/bfh): $BFH_HOME/prefix, logs, dl
 #   BFH_GAME     game folder with BFHeroes.exe (default $BFH_HOME/install, or $BFH_HOME if the game is right there)
-#   BFH_BACKEND  Blaze/Magma repo checkout (default: next to this repo, else ~/bfh/bfhdedi)
+#   BFH_BACKEND  Blaze/Magma repo checkout (default: next to this repo)
 #   PROTONPATH   Proton build for umu-run (default GE-Proton: umu downloads the latest)
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 export BFH_HOME=${BFH_HOME:-$HOME/bfh}
 if [ -z "${BFH_BACKEND:-}" ]; then
-  for d in "$REPO/../Battlefield-Heroes-Blaze-and-Magma-Server" "$REPO/../Battlefield Heroes Blaze and Magma Server" "$BFH_HOME/bfhdedi"; do
+  for d in "$REPO/../Battlefield-Heroes-Blaze-and-Magma-Server" "$REPO/../Battlefield Heroes Blaze and Magma Server"; do
     [ -d "$d/blaze" ] && { BFH_BACKEND=$(cd "$d" && pwd); break; }
   done
 fi

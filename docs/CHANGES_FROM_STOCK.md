@@ -2,8 +2,6 @@
 
 What this project changes compared with the stock Battlefield Heroes game (client install 1.126.254667.0 run as a dedicated server), and what it assumes where the original server behaviour is unknown. For settings and how to use them, see the main `README.md`. "Stock" means the game files as shipped in the client install; EA's own server package (with its own scripts) is not available, so several items below fill gaps it would have filled.
 
-The same file is in the bfhdedi repo at `docs/CHANGES_FROM_STOCK.md`.
-
 Labels: **[fix]** stock bug or missing piece repaired; **[rule]** changes how the game plays; **[stand-in]** replaces something EA's backend or server package did; **[assumption]** a choice made without proof of the original behaviour.
 
 ## 1. Game server binary: in-memory patches (`bindhook/dedi_crash.py`)

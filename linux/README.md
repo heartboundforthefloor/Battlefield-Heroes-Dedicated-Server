@@ -140,7 +140,7 @@ pkill -f bfh_blaze_server.py; pkill -f magma_server.py    # stop Blaze and Magma
 |---|---|
 | `BFH_HOME` | `~/bfh`: holds `prefix/` (Wine prefix), `logs/`, `dl/`, `tools/umu/` |
 | `BFH_GAME` | folder with `BFHeroes.exe`: `~/bfh/install` if it's there, else `~/bfh` |
-| `BFH_BACKEND` | Blaze/Magma repo: next to this repo, else `~/bfh/bfhdedi` |
+| `BFH_BACKEND` | Blaze/Magma repo checked out next to this repo |
 | `BFH_PUBLIC_HOST` | `127.0.0.1` (this machine only) |
 | `MAGMA_PORT` | `8080` |
 | `PROTONPATH` | `GE-Proton` (umu downloads it); set a folder to use your own Proton build |

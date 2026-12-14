@@ -21,11 +21,12 @@ def load_hero_table():
     (e.g. with blaze/manage_players.py) needs no edit here. Per persona: account = user_id, team/kit/level = the
     CoreStats values Blaze serves that persona (its saved stats, else its seed in bfh_stat_groups.json, else the
     template seed 339; the client reads the same 'team'/'kit' stats for itself), app = settings.appearance.
-    Files: env BFH_ACCOUNTS (and BFH_STAT_GROUPS), else ..\\blaze, ..\\bfhdedi\\blaze or the Blaze/Magma repo checked out next to this repo.
+    Files: env BFH_ACCOUNTS (and BFH_STAT_GROUPS), else $BFH_BACKEND\\blaze, ..\\blaze or the Blaze/Magma repo checked out next to this repo.
     Returns ({hero id: entry}, message). The JS keeps its built-in table as the fallback."""
     import json
     here = os.path.dirname(os.path.abspath(__file__))
-    cands = [os.environ.get("BFH_ACCOUNTS")] + [os.path.join(here, "..", d, "bfh_accounts.json") for d in ("blaze", os.path.join("bfhdedi", "blaze"), os.path.join("..", "Battlefield-Heroes-Blaze-and-Magma-Server", "blaze"), os.path.join("..", "Battlefield Heroes Blaze and Magma Server", "blaze"))]
+    be = os.environ.get("BFH_BACKEND")
+    cands = [os.environ.get("BFH_ACCOUNTS")] + ([os.path.join(be, "blaze", "bfh_accounts.json")] if be else []) + [os.path.join(here, "..", d, "bfh_accounts.json") for d in ("blaze", os.path.join("..", "Battlefield-Heroes-Blaze-and-Magma-Server", "blaze"), os.path.join("..", "Battlefield Heroes Blaze and Magma Server", "blaze"))]
     acc = next((p for p in cands if p and os.path.exists(p)), None)
     if not acc:
         return {}, "no bfh_accounts.json found (BFH_ACCOUNTS), using the built-in hero table"
@@ -1715,8 +1716,8 @@ def hero_table_thread():
     post the table to the script, so a hero's level at join follows Blaze's saved stats (a level-up in this server's
     session used to show the old level until the dedi restarted)."""
     import threading
-    acc = os.environ.get("BFH_ACCOUNTS") or next((p for p in [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", d, "bfh_accounts.json")
-                                                         for d in ("blaze", os.path.join("bfhdedi", "blaze"), os.path.join("..", "Battlefield-Heroes-Blaze-and-Magma-Server", "blaze"), os.path.join("..", "Battlefield Heroes Blaze and Magma Server", "blaze"))] if os.path.exists(p)), None)
+    acc = os.environ.get("BFH_ACCOUNTS") or next((p for p in ([os.path.join(os.environ["BFH_BACKEND"], "blaze", "bfh_accounts.json")] if os.environ.get("BFH_BACKEND") else []) + [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", d, "bfh_accounts.json")
+                                                         for d in ("blaze", os.path.join("..", "Battlefield-Heroes-Blaze-and-Magma-Server", "blaze"), os.path.join("..", "Battlefield Heroes Blaze and Magma Server", "blaze"))] if os.path.exists(p)), None)
     if not acc:
         return
     def run():
